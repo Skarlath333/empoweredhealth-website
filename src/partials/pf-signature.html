@@ -1,0 +1,12 @@
+<fieldset class="pf-step" hidden>
+        <legend>Your electronic signature</legend>
+        <p>You'll sign each consent form online. First, set up your signature.</p>
+        <label class="cf-check"><input type="checkbox" id="is-rep"><span>I am signing for the patient as their personal representative (for example, a parent or legal guardian).</span></label>
+        <div class="row2" id="rep-fields" hidden>
+          <div class="field"><label for="rep-name">Your printed name</label><input id="rep-name" autocomplete="name"></div>
+          <div class="field"><label for="rep-rel">Relationship / authority</label><input id="rep-rel" placeholder="For example: parent, legal guardian"></div>
+        </div>
+        <div class="field"><label for="sig-name">Type your full legal name to sign</label><input id="sig-name" autocomplete="name" required></div>
+        <div class="pf-sigpreview" aria-hidden="true"><span id="sig-preview"></span></div>
+        <label class="cf-check"><input type="checkbox" id="esign-ok" required><span>I agree to sign these forms electronically. My typed name and each press of <strong>Sign</strong> are my signature, with the same effect as signing by hand. I can ask for paper forms instead by calling (865) 740-9361.</span></label>
+      </fieldset>

@@ -1,0 +1,84 @@
+title: New Patient Forms | Empowered Health
+description: New patients: fill in your information, upload your driver's license and sign your consent forms online.
+path: patient-forms/index.html
+robots: noindex
+
+<section class="hero small">
+  <div class="wrap">
+    <div class="eyebrow">New patients</div>
+    <h1>Your new patient forms</h1>
+    <p>Fill in your information, add a photo of your driver's license, and sign your consent forms. It takes about 15 minutes.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap pf-wrap">
+    <form class="pf" id="pf" novalidate data-mode="new" data-endpoint="{intake_url}" data-key="{intake_key}" data-turnstile="{turnstile_key}" data-version="{forms_version}">
+      <ol class="pf-steps" aria-label="Steps"></ol>
+
+      <fieldset class="pf-step">
+        <legend>Your information</legend>
+        <div class="field">
+          <span class="pf-q">Which services are you interested in?</span>
+          <label class="cf-check"><input type="checkbox" name="service" value="functional_wellness"><span>Functional wellness</span></label>
+          <label class="cf-check"><input type="checkbox" name="service" value="hrt"><span>Hormone replacement therapy (HRT)</span></label>
+        </div>
+        <div class="field">
+          <span class="pf-q">Which consent form fits you?</span>
+          <label class="cf-check"><input type="radio" name="pathway" value="female" required><span>Female pathway</span></label>
+          <label class="cf-check"><input type="radio" name="pathway" value="male" required><span>Male pathway</span></label>
+          <p class="form-note">This is a form selection, not a substitute for individual review. Tell your clinician if a different form is needed for your physiology or goals.</p>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" required></div>
+          <div class="field"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name" required></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date" autocomplete="bday" required></div>
+          <div class="field"><label for="provider">Provider</label>
+            <select id="provider" name="provider" required><option>Heath Tunnell, NP</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="line1">Street address</label><input id="line1" name="line1" autocomplete="address-line1" required></div>
+        <div class="field"><label for="line2">Apartment, suite, etc. (optional)</label><input id="line2" name="line2" autocomplete="address-line2"></div>
+        <div class="pf-addr">
+          <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
+          <div class="field"><label for="state">State</label><input id="state" name="state" autocomplete="address-level1" value="TN" maxlength="2" required></div>
+          <div class="field"><label for="zip">ZIP code</label><input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="pf-step" hidden>
+        <legend>Driver's license</legend>
+        <p>Take or upload a clear photo of the front and back of your driver's license or state ID. Make sure all four corners show and the text is readable.</p>
+        <div class="pf-ids">
+          <div class="pf-id">
+            <span class="pf-q">Front</span>
+            <label class="pf-drop"><input type="file" accept="image/*" data-id-side="front"><img alt="" hidden><span>Add photo of the front</span></label>
+          </div>
+          <div class="pf-id">
+            <span class="pf-q">Back</span>
+            <label class="pf-drop"><input type="file" accept="image/*" data-id-side="back"><img alt="" hidden><span>Add photo of the back</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      {include:partials/pf-signature.html}
+
+      <fieldset class="pf-step" hidden>
+        <legend>Consent forms</legend>
+        <p class="form-note">Read each part, tick the boxes, and press <strong>Sign</strong> at each signature line.</p>
+        <div data-pathway-form="female" hidden>{include:consents/female.html}</div>
+        <div data-pathway-form="male" hidden>{include:consents/male.html}</div>
+      </fieldset>
+
+      {include:partials/pf-review.html}
+    </form>
+  </div>
+</section>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script src="{base}assets/patient-forms.js?v={js_v}"></script>

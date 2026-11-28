@@ -7,6 +7,7 @@ Each src/*.html file starts with three lines:
   path: <output path, e.g. index.html or hormone-replacement-therapy/index.html>
 followed by a blank line and the page body HTML.
 """
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -16,6 +17,14 @@ SITE_URL = "https://www.empoweredhealthtn.com"
 BOOKING_URL = "https://empoweredhealth.setmore.com"
 # Course sign-ups go to Ledgerline (Heath's CRM). This form key is public by design: it can only add sign-ups.
 LEDGERLINE_FORM_KEY = "f_jnxnsCe7Qtzt8V_noksidw"
+# New patient forms (patient-forms/) send intake, consents and license photos to Ledgerline's private,
+# write-only intake endpoint. Leave PATIENT_INTAKE_URL empty until Ledgerline has a signed BAA and the endpoint
+# is live: the pages then let patients fill in and print the forms but send nothing.
+PATIENT_INTAKE_URL = ""
+PATIENT_INTAKE_KEY = ""
+TURNSTILE_SITE_KEY = ""
+# Bump when the wording of any consent form in src/consents/ changes.
+FORMS_VERSION = "2026-11-28"
 # Course pages under learn/ need a sign-up first, except these open pages.
 OPEN_LEARN_PAGES = {"learn/index.html", "learn/join/index.html"}
 GATE = """<script>try{{if(localStorage.getItem("ehCourseAccess")!=="1"){{location.replace("{base}learn/join/?next="+encodeURIComponent(location.pathname+location.hash))}}}}catch(e){{}}</script>
@@ -101,6 +110,7 @@ FOOT = """</main>
     <div class="legal">
       <span>&copy; <span id="yr">2026</span> Empowered Health. All rights reserved.</span>
       <a href="{base}privacy-policy/">Privacy Policy</a>
+      <a href="{base}notice-of-privacy-practices/">Notice of Privacy Practices</a>
       <a href="{base}cookie-policy/">Cookie Policy</a>
       <a href="{base}tracker/" rel="nofollow">Staff</a>
     </div>
@@ -131,6 +141,9 @@ REDIRECT = """<!doctype html>
 def build():
     import hashlib
     css_v = hashlib.sha1((OUT / "assets" / "styles.css").read_bytes()).hexdigest()[:8]
+    js_v = hashlib.sha1((OUT / "assets" / "patient-forms.js").read_bytes()).hexdigest()[:8]
+    fills = {"{intake_url}": PATIENT_INTAKE_URL, "{intake_key}": PATIENT_INTAKE_KEY,
+             "{turnstile_key}": TURNSTILE_SITE_KEY, "{forms_version}": FORMS_VERSION, "{js_v}": js_v}
     for src in sorted(SRC.glob("*.html")):
         text = src.read_text()
         header, body = text.split("\n\n", 1)
@@ -151,6 +164,9 @@ def build():
                    site=SITE_URL, base=base, booking=BOOKING_URL, css_v=css_v,
                    gate=GATE.format(base=base) if gated else "",
                    robots=f'<meta name="robots" content="{meta["robots"]}">\n' if "robots" in meta else "")
+        body = re.sub(r"\{include:([\w\-/]+\.html)\}", lambda m: (SRC / m.group(1)).read_text(), body)
+        for k, v in fills.items():
+            body = body.replace(k, v)
         html = HEAD.format(**ctx) + body.replace("{base}", base).replace("{booking}", BOOKING_URL).replace("{ledgerline_key}", LEDGERLINE_FORM_KEY) + FOOT.format(**ctx)
         out = OUT / path
         out.parent.mkdir(parents=True, exist_ok=True)

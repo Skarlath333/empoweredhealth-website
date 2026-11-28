@@ -1,0 +1,50 @@
+title: Peptide Therapy Consent | Empowered Health
+description: Review and sign the Empowered Health Peptide Therapy Consent for the treatment plan discussed with your clinician.
+path: patient-forms/peptide/index.html
+robots: noindex
+
+<section class="hero small">
+  <div class="wrap">
+    <div class="eyebrow">Patients</div>
+    <h1>Peptide Therapy Consent</h1>
+    <p>Complete this with your clinician once a specific peptide and treatment plan has been discussed with you.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap pf-wrap">
+    <form class="pf" id="pf" novalidate data-mode="peptide" data-endpoint="{intake_url}" data-key="{intake_key}" data-turnstile="{turnstile_key}" data-version="{forms_version}">
+      <ol class="pf-steps" aria-label="Steps"></ol>
+
+      <fieldset class="pf-step">
+        <legend>Your information</legend>
+        <div class="row2">
+          <div class="field"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" required></div>
+          <div class="field"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name" required></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date" autocomplete="bday" required></div>
+          <div class="field"><label for="provider">Provider</label>
+            <select id="provider" name="provider" required><option>Heath Tunnell, NP</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+      </fieldset>
+
+      {include:partials/pf-signature.html}
+
+      <fieldset class="pf-step" hidden>
+        <legend>Consent form</legend>
+        <p class="form-note">Fill in the treatment plan with your clinician, read each part, and press <strong>Sign</strong> at the signature line.</p>
+        <div data-pathway-form="peptide">{include:consents/peptide.html}</div>
+      </fieldset>
+
+      {include:partials/pf-review.html}
+    </form>
+  </div>
+</section>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script src="{base}assets/patient-forms.js?v={js_v}"></script>
