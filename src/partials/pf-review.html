@@ -1,0 +1,23 @@
+<fieldset class="pf-step" hidden>
+        <legend>Review and send</legend>
+        <div id="pf-summary" class="pf-summary"></div>
+        <div class="pf-actions">
+          <button type="button" class="btn ghost" id="pf-print">Print or save a copy</button>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div id="pf-turnstile"></div>
+        <p class="pf-closed" id="pf-closed" hidden>Online sending is not switched on yet. Please print or save a copy and bring it to your visit, or call (865) 740-9361.</p>
+        <p class="form-note">Your forms are sent over a secure connection straight to our practice records. Nothing is saved on this website or in your browser.</p>
+      </fieldset>
+
+      <p class="form-error" id="pf-err" role="alert" hidden></p>
+      <div class="pf-nav">
+        <button type="button" class="btn ghost" id="pf-back" hidden>Back</button>
+        <button type="button" class="btn" id="pf-next">Next</button>
+        <button type="submit" class="btn" id="pf-send" hidden>Send my forms</button>
+      </div>
+      <div class="pf-done" id="pf-done" hidden>
+        <h2>Thank you, your forms are in</h2>
+        <p>Your reference number is <strong id="pf-ref"></strong>. Our team will review your forms before your visit.</p>
+        <p><a class="btn" href="{booking}" target="_blank" rel="noopener">Book your visit</a></p>
+      </div>

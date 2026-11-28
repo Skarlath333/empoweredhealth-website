@@ -383,3 +383,76 @@ a.card:hover .icon { background: var(--orange); color: var(--deeper); }
 .signup-card button[type=submit]:hover { background: var(--green-dark) !important; }
 #stay-in-touch .note { color: var(--muted); font-size: .95rem; }
 @media (max-width: 560px) { .signup-card { padding: 22px 18px; } }
+
+/* Patient forms (patient-forms/) */
+.pf-wrap { max-width: 900px; }
+.pf { display: grid; gap: 22px; min-width: 0; }
+.pf-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: pf; }
+.pf-steps li { counter-increment: pf; font: 600 .85rem var(--display); padding: 8px 14px; border-radius: 999px; background: var(--mist); color: var(--muted); }
+.pf-steps li::before { content: counter(pf) ". "; }
+.pf-steps li.on { background: var(--green); color: var(--white); }
+.pf-steps li.done { background: #e4efd6; color: var(--green); }
+.pf-step { border: 2px solid var(--line); border-radius: 26px; padding: 30px; margin: 0; display: grid; gap: 18px; min-width: 0; background: var(--white); }
+.pf-step[hidden] { display: none; }
+.pf-step legend { font: 700 1.35rem var(--display); padding: 0 8px; margin-left: -8px; }
+.pf-step > p { margin: 0; }
+.pf-q { font: 600 .92rem var(--display); display: block; margin-bottom: 4px; }
+.pf-addr { display: grid; grid-template-columns: 2fr 1fr 1.2fr; gap: 16px; }
+.cf-check { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; padding: 6px 0; cursor: pointer; }
+.cf-check input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--green); }
+.pf-ids { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.pf-drop { display: grid; place-items: center; gap: 10px; min-height: 190px; border: 2px dashed var(--leaf); border-radius: 18px; background: var(--mist); padding: 14px; cursor: pointer; text-align: center; font: 600 .95rem var(--display); color: var(--green); position: relative; }
+.pf-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.pf-drop img { max-width: 100%; max-height: 220px; border-radius: 10px; }
+.pf-drop.busy span::after { content: " (working…)"; }
+.pf-sigpreview { min-height: 64px; border-bottom: 2px solid var(--ink); display: flex; align-items: flex-end; padding: 0 6px 4px; font: 600 2.2rem/1 "Caveat", cursive; color: #1b2f6b; }
+#rep-fields[hidden] { display: none; }
+.consent-form { display: grid; gap: 4px; }
+.consent-form h2.cf-title { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .1em; }
+.consent-form .cf-sub { color: var(--muted); margin-top: 0; font-weight: 600; }
+.consent-form h3 { margin: 1.1em 0 .2em; }
+.consent-form p, .consent-form li { font-size: .98rem; }
+.consent-form p { margin: 0 0 .7em; }
+.consent-form ul { margin: 0 0 .7em; padding-left: 1.2em; }
+.cf-fill { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 20px; margin: 6px 0 16px; padding: 16px 18px; background: var(--mist); border-radius: 14px; }
+.cf-fill dt { font: 600 .78rem var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.cf-fill dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.cf-sign { margin: 10px 0 18px; padding: 14px 18px; border: 2px solid var(--line); border-radius: 14px; display: grid; gap: 6px; justify-items: start; }
+.cf-sign[hidden], .cf-rep[hidden], .cf-card[hidden] { display: none; }
+.cf-sign-label { font: 600 .85rem var(--display); color: var(--muted); }
+.cf-sign-btn { padding: 10px 26px; }
+.cf-sign-ink { font: 600 2rem/1.1 "Caveat", cursive; color: #1b2f6b; border-bottom: 2px solid var(--ink); padding: 0 6px 2px; min-width: 260px; }
+.cf-sign-meta { font-size: .85rem; color: var(--muted); }
+.cf-sign-undo { background: none; border: 0; padding: 0; color: var(--green); font: 600 .85rem var(--body); text-decoration: underline; cursor: pointer; }
+.cf-rep, .cf-card { margin: 0 0 14px; display: grid; gap: 12px; }
+.cf-card { grid-template-columns: 1fr 160px; padding: 14px 18px; background: var(--mist); border-radius: 14px; }
+.cf-card .cf-sign { grid-column: 1 / -1; background: var(--white); margin: 0; }
+.cf-rep-note { margin: 0 !important; font-weight: 600; }
+.cf-plan textarea, .pf .field textarea { font: 500 1rem var(--body); padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; width: 100%; resize: vertical; }
+.cf-plan { margin-bottom: 12px; }
+mark.tbc { background: #ffe8a3; padding: 0 3px; border-radius: 4px; }
+.pf-summary dl { margin: 0; display: grid; gap: 0; }
+.pf-summary dl > div { display: grid; grid-template-columns: 180px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.pf-summary dt { font: 600 .9rem var(--display); color: var(--muted); }
+.pf-summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pf-closed { margin: 0; padding: 12px 16px; border-radius: 12px; background: #fff5d6; color: #6b4e00; font-weight: 600; }
+.pf-nav { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+.pf-nav #pf-next, .pf-nav #pf-send { margin-left: auto; }
+.pf-nav .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+.pf-done { background: var(--mist); border-radius: 26px; padding: 34px; }
+.pf-done[hidden] { display: none; }
+@media (max-width: 640px) {
+  .pf-step { padding: 22px 16px; border-radius: 20px; }
+  .pf-ids, .pf-addr, .cf-card { grid-template-columns: 1fr; }
+  .pf-summary dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .pf-steps li { font-size: .78rem; padding: 6px 10px; }
+  .cf-sign-ink { min-width: 0; width: 100%; }
+}
+@media print {
+  .pf-steps, .pf-nav, .pf-step, .pf-done, .form-error { display: none !important; }
+  .pf .pf-step.pf-print, .pf .pf-step.pf-print[hidden] { display: block !important; border: 0; padding: 0; }
+  .pf-step.pf-print > legend, .pf-step.pf-print > .form-note, .cf-sign-btn, .cf-sign-undo { display: none !important; }
+}
+.pf-nav [hidden], .pf-actions [hidden], .pf [hidden] { display: none !important; }
+@media print { article.consent-form > *:not([hidden]) { display: revert !important; } article.consent-form .cf-fill { display: grid !important; } .pf-closed, #pf-turnstile { display: none !important; } }
+.pf .field .cf-check { font: 500 1rem/1.5 var(--body); }
