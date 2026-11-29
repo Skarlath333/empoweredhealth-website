@@ -1,4 +1,4 @@
-/* Empowered Health patient forms: step-by-step intake, license photos and e-signed consents.
+/* Empowered Health patient forms: step-by-step intake, license and insurance card photos and e-signed consents.
    Nothing is stored in the browser. On "Send", everything goes once to Ledgerline's private intake endpoint. */
 (function () {
   "use strict";
@@ -10,7 +10,9 @@
   var tabs = form.querySelector(".pf-steps");
   var err = document.getElementById("pf-err");
   var btnBack = document.getElementById("pf-back"), btnNext = document.getElementById("pf-next"), btnSend = document.getElementById("pf-send");
-  var photos = {}; // side -> data URL (JPEG)
+  var photos = {}; // "front"/"back" (license) and "ins_front"/"ins_back" (insurance card) -> data URL (JPEG)
+  var CAM_TITLE = { front: "Front of license", back: "Back of license", ins_front: "Front of insurance card", ins_back: "Back of insurance card" };
+  function insuranceGiven() { return !!(photos.ins_front || photos.ins_back || val("ins_payer") || val("ins_member") || val("ins_group") || val("ins_holder")); }
   var cur = 0, dirty = false, sent = false;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -83,7 +85,14 @@
       if ($("state") && !/^[A-Za-z]{2}$/.test(val("state"))) return fail("Please enter the two-letter state.", $("state"));
       return true;
     }
-    if (s.querySelector("[data-id-side]")) {
+    if (s.hasAttribute("data-insurance")) {
+      if (!insuranceGiven()) return true; // optional
+      if (!val("ins_payer")) return fail("Please enter your insurance company, or leave this step empty.", $("ins-payer"));
+      if (!val("ins_member") && !photos.ins_front) return fail("Please enter your member ID or add a photo of the front of your card.", $("ins-member"));
+      if (photos.ins_back && !photos.ins_front) return fail("Please add a photo of the front of your card too.", s.querySelector('[data-cam="ins_front"]'));
+      return true;
+    }
+    if (s.querySelector('[data-id-side="front"]')) {
       if (!photos.front) return fail("Please add a photo of the front of your license.", s.querySelector('[data-cam="front"]'));
       if (!photos.back) return fail("Please add a photo of the back of your license.", s.querySelector('[data-cam="back"]'));
       return true;
@@ -217,7 +226,7 @@
       useCaptureInput(side);
       return;
     }
-    $("pf-cam-title").textContent = (side === "front" ? "Front" : "Back") + " of license";
+    $("pf-cam-title").textContent = CAM_TITLE[side] || "Photo";
     cam.hidden = false;
     document.body.classList.add("pf-cam-open");
     startStream().catch(function (e) {
@@ -352,6 +361,10 @@
       rows.push(["Address", [val("line1"), val("line2"), val("city") + ", " + val("state").toUpperCase() + " " + val("zip")].filter(Boolean).join(", ")]);
       rows.push(["Services", svc.join(", ")]);
       rows.push(["Driver's license", "Front and back photos added"]);
+      if (insuranceGiven()) {
+        var cards = (photos.ins_front ? 1 : 0) + (photos.ins_back ? 1 : 0);
+        rows.push(["Insurance", [val("ins_payer"), cards ? cards + " card photo" + (cards === 1 ? "" : "s") : ""].filter(Boolean).join(", ")]);
+      } else rows.push(["Insurance", "None added"]);
     }
     if (isRep()) rows.push(["Signed by", $("rep-name").value.trim() + " (" + $("rep-rel").value.trim() + ")"]);
     if (cf) {
@@ -454,6 +467,12 @@
         }) : [],
         consents: [consent]
       };
+      if (mode === "new" && insuranceGiven()) {
+        payload.insurance_cards = ["ins_front", "ins_back"].filter(function (s) { return photos[s]; }).map(function (s) {
+          return { side: s.slice(4), content_type: "image/jpeg", data_base64: photos[s].split(",")[1] };
+        });
+        payload.insurance = { payer: val("ins_payer"), member_id: val("ins_member"), group_number: val("ins_group"), holder_name: val("ins_holder"), relationship: val("ins_rel") };
+      }
       return fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
