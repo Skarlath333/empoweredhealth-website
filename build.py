@@ -24,7 +24,7 @@ PATIENT_INTAKE_URL = "https://app.tnledgerline.com/api/intake"
 PATIENT_INTAKE_KEY = "ik_J59P1iG_NNoJOEEcWx2pSkMK"
 # Online payments: the address of the Cloudflare Worker in payments/ (see payments/README.md). Empty until it is
 # deployed; the Pay page then tells patients to call.
-PAY_API_URL = ""
+PAY_API_URL = "https://empowered-health-pay.heath-tunnell.workers.dev"
 TURNSTILE_SITE_KEY = "0x4AAAAAAGX3CqMQEDN-msOl"
 # Bump when the wording of any consent form in src/consents/ changes.
 FORMS_VERSION = "2026-11-28"
