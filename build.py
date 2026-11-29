@@ -22,6 +22,9 @@ LEDGERLINE_FORM_KEY = "f_jnxnsCe7Qtzt8V_noksidw"
 # is live: the pages then let patients fill in and print the forms but send nothing.
 PATIENT_INTAKE_URL = "https://app.tnledgerline.com/api/intake"
 PATIENT_INTAKE_KEY = "ik_J59P1iG_NNoJOEEcWx2pSkMK"
+# Online payments: the address of the Cloudflare Worker in payments/ (see payments/README.md). Empty until it is
+# deployed; the Pay page then tells patients to call.
+PAY_API_URL = "https://empowered-health-pay.heath-tunnell.workers.dev"
 TURNSTILE_SITE_KEY = "0x4AAAAAAGX3CqMQEDN-msOl"
 # Bump when the wording of any consent form in src/consents/ changes.
 FORMS_VERSION = "2026-11-28"
@@ -65,6 +68,7 @@ HEAD = """<!doctype html>
       <a href="{base}#team">Team</a>
       <a href="{base}#order">Shop</a>
       <a href="{base}patient-forms/">Patient forms</a>
+      <a href="{base}pay/">Pay</a>
       <a class="btn" href="{booking}" target="_blank" rel="noopener">Book now</a>
     </nav>
   </div>
@@ -103,6 +107,7 @@ FOOT = """</main>
         <ul>
           <li><a href="{booking}" target="_blank" rel="noopener">Book an appointment</a></li>
           <li><a href="{base}patient-forms/">New patient forms</a></li>
+          <li><a href="{base}pay/">Pay online</a></li>
           <li><a href="tel:+18657409361">(865) 740-9361</a></li>
           <li><a href="mailto:info@empoweredhealthtn.com">info@empoweredhealthtn.com</a></li>
           <li><a href="https://www.facebook.com/EmpoweredHealthTN/" target="_blank" rel="noopener">Facebook</a></li>
@@ -144,7 +149,9 @@ def build():
     import hashlib
     css_v = hashlib.sha1((OUT / "assets" / "styles.css").read_bytes()).hexdigest()[:8]
     js_v = hashlib.sha1((OUT / "assets" / "patient-forms.js").read_bytes()).hexdigest()[:8]
-    fills = {"{intake_url}": PATIENT_INTAKE_URL, "{intake_key}": PATIENT_INTAKE_KEY,
+    pay_v = hashlib.sha1((OUT / "assets" / "pay.js").read_bytes()).hexdigest()[:8]
+    fills = {"{pay_api}": PAY_API_URL, "{pay_v}": pay_v,
+             "{intake_url}": PATIENT_INTAKE_URL, "{intake_key}": PATIENT_INTAKE_KEY,
              "{turnstile_key}": TURNSTILE_SITE_KEY, "{forms_version}": FORMS_VERSION, "{js_v}": js_v}
     for src in sorted(SRC.glob("*.html")):
         text = src.read_text()
