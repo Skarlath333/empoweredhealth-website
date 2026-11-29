@@ -84,8 +84,8 @@
       return true;
     }
     if (s.querySelector("[data-id-side]")) {
-      if (!photos.front) return fail("Please add a photo of the front of your license.", s.querySelector('[data-id-side="front"]'));
-      if (!photos.back) return fail("Please add a photo of the back of your license.", s.querySelector('[data-id-side="back"]'));
+      if (!photos.front) return fail("Please add a photo of the front of your license.", s.querySelector('[data-cam="front"]'));
+      if (!photos.back) return fail("Please add a photo of the back of your license.", s.querySelector('[data-cam="back"]'));
       return true;
     }
     if (s.querySelector("#sig-name")) {
@@ -142,24 +142,133 @@
     img.onerror = function () { URL.revokeObjectURL(url); cb(null); };
     img.src = url;
   }
+  function setPhoto(side, data) {
+    photos[side] = data;
+    var shot = form.querySelector('[data-shot="' + side + '"]'), im = shot.querySelector("img");
+    im.src = data; im.hidden = false;
+    shot.querySelector("span").hidden = true;
+    shot.classList.add("has");
+    form.querySelector('[data-cam="' + side + '"]').textContent = "Retake photo";
+    err.hidden = true; dirty = true;
+  }
   Array.prototype.forEach.call(form.querySelectorAll("[data-id-side]"), function (inp) {
     inp.addEventListener("change", function () {
-      var file = inp.files && inp.files[0], box = inp.closest(".pf-drop");
+      var file = inp.files && inp.files[0], shot = form.querySelector('[data-shot="' + inp.dataset.idSide + '"]');
       if (!file) return;
-      if (!/^image\//.test(file.type)) { fail("Please choose a photo (JPG, PNG or HEIC)."); return; }
-      box.classList.add("busy");
+      if (file.type && !/^image\//.test(file.type)) { fail("Please choose a photo (JPG, PNG or HEIC)."); return; }
+      shot.classList.add("busy");
       shrink(file, function (data) {
-        box.classList.remove("busy");
+        shot.classList.remove("busy");
         inp.value = ""; // keep the original file out of the form
         if (!data) { fail("We couldn't read that photo. Try taking it again, or choose a JPG or PNG."); return; }
-        photos[inp.dataset.idSide] = data;
-        var im = box.querySelector("img");
-        im.src = data; im.hidden = false;
-        box.querySelector("span").textContent = "Replace photo";
-        err.hidden = true; dirty = true;
+        setPhoto(inp.dataset.idSide, data);
       });
     });
   });
+
+  /* Live camera: the back camera on phones and tablets, the webcam on computers. If the browser has no
+     camera access, phones fall back to their own camera app through the capture file input. */
+  var cam = $("pf-cam"), camSide = "", stream = null, facing = "environment", shotData = "";
+  var video = cam ? cam.querySelector("video") : null, still = cam ? cam.querySelector(".pf-cam-view img") : null;
+  function stopStream() {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    stream = null;
+    if (video) video.srcObject = null;
+  }
+  function camMode(taken) {
+    video.hidden = taken; still.hidden = !taken;
+    $("pf-cam-snap").hidden = taken; $("pf-cam-retake").hidden = !taken; $("pf-cam-use").hidden = !taken;
+  }
+  function startStream() {
+    stopStream();
+    camMode(false);
+    $("pf-cam-snap").disabled = true;
+    $("pf-cam-tip").textContent = "Starting the camera…";
+    return navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+    }).then(function (s) {
+      stream = s;
+      video.srcObject = s;
+      return video.play().catch(function () {});
+    }).then(function () {
+      $("pf-cam-snap").disabled = false;
+      $("pf-cam-tip").textContent = "Hold the card flat inside the frame, in good light, with no glare.";
+      return navigator.mediaDevices.enumerateDevices ? navigator.mediaDevices.enumerateDevices() : [];
+    }).then(function (list) {
+      var n = (list || []).filter(function (d) { return d.kind === "videoinput"; }).length;
+      $("pf-cam-flip").hidden = n < 2;
+    });
+  }
+  function closeCam() {
+    stopStream();
+    cam.hidden = true;
+    document.body.classList.remove("pf-cam-open");
+    var b = form.querySelector('[data-cam="' + camSide + '"]');
+    if (b) b.focus();
+  }
+  function useCaptureInput(side) {
+    var c = form.querySelector('[data-capture][data-id-side="' + side + '"]');
+    if (c) c.click();
+  }
+  function openCam(side) {
+    camSide = side;
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || !window.isSecureContext) {
+      useCaptureInput(side);
+      return;
+    }
+    $("pf-cam-title").textContent = (side === "front" ? "Front" : "Back") + " of license";
+    cam.hidden = false;
+    document.body.classList.add("pf-cam-open");
+    startStream().catch(function (e) {
+      stopStream();
+      var blocked = e && (e.name === "NotAllowedError" || e.name === "SecurityError");
+      cam.hidden = true;
+      document.body.classList.remove("pf-cam-open");
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) {
+        useCaptureInput(side); // let the phone's own camera app take it
+        return;
+      }
+      fail(blocked
+        ? "Camera access was blocked. Allow the camera for this site in your browser settings and try again, or use Upload a photo."
+        : "We couldn't find a camera on this device. Use Upload a photo instead.");
+    });
+    $("pf-cam-cancel").focus();
+  }
+  if (cam) {
+    Array.prototype.forEach.call(form.querySelectorAll("[data-cam]"), function (b) {
+      b.addEventListener("click", function () { openCam(b.dataset.cam); });
+    });
+    $("pf-cam-snap").addEventListener("click", function () {
+      var w = video.videoWidth, h = video.videoHeight;
+      if (!w || !h) return;
+      var r = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement("canvas");
+      c.width = Math.round(w * r); c.height = Math.round(h * r);
+      c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+      shotData = c.toDataURL("image/jpeg", 0.85);
+      still.src = shotData;
+      camMode(true);
+      $("pf-cam-tip").textContent = "Check that all four corners show and the text is sharp.";
+      $("pf-cam-use").focus();
+    });
+    $("pf-cam-retake").addEventListener("click", function () {
+      shotData = "";
+      camMode(false);
+      $("pf-cam-tip").textContent = "Hold the card flat inside the frame, in good light, with no glare.";
+    });
+    $("pf-cam-use").addEventListener("click", function () {
+      if (shotData) setPhoto(camSide, shotData);
+      shotData = "";
+      closeCam();
+    });
+    $("pf-cam-cancel").addEventListener("click", closeCam);
+    $("pf-cam-flip").addEventListener("click", function () {
+      facing = facing === "environment" ? "user" : "environment";
+      startStream().catch(function () { fail("We couldn't switch cameras."); });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !cam.hidden) closeCam(); });
+    window.addEventListener("pagehide", stopStream);
+  }
 
   /* ---------- signature ---------- */
   function syncRep() {

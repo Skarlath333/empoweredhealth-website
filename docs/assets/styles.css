@@ -401,10 +401,6 @@ a.card:hover .icon { background: var(--orange); color: var(--deeper); }
 .cf-check { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; padding: 6px 0; cursor: pointer; }
 .cf-check input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--green); }
 .pf-ids { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.pf-drop { display: grid; place-items: center; gap: 10px; min-height: 190px; border: 2px dashed var(--leaf); border-radius: 18px; background: var(--mist); padding: 14px; cursor: pointer; text-align: center; font: 600 .95rem var(--display); color: var(--green); position: relative; }
-.pf-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.pf-drop img { max-width: 100%; max-height: 220px; border-radius: 10px; }
-.pf-drop.busy span::after { content: " (working…)"; }
 .pf-sigpreview { min-height: 64px; border-bottom: 2px solid var(--ink); display: flex; align-items: flex-end; padding: 0 6px 4px; font: 600 2.2rem/1 "Caveat", cursive; color: #1b2f6b; }
 #rep-fields[hidden] { display: none; }
 .consent-form { display: grid; gap: 4px; }
@@ -481,3 +477,29 @@ mark.tbc { background: #ffe8a3; padding: 0 3px; border-radius: 4px; }
 .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
 .pay-foot { margin-top: 28px; color: var(--muted); }
 .pay-foot p { margin: 0 0 8px; }
+
+/* License photos: camera capture */
+.pf-id { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.pf-shot { display: grid; place-items: center; aspect-ratio: 1.586; border: 2px dashed var(--leaf); border-radius: 18px; background: var(--mist); overflow: hidden; color: var(--muted); font: 600 .95rem var(--display); }
+.pf-shot.has { border-style: solid; background: var(--white); }
+.pf-shot img { width: 100%; height: 100%; object-fit: contain; }
+.pf-shot.busy span::after { content: " (working…)"; }
+.pf-id-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.pf-id-btns .btn { padding: 12px 18px; font-size: .95rem; flex: 1 1 auto; }
+.pf-upload { position: relative; overflow: hidden; }
+.pf-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.pf-upload:focus-within { box-shadow: 0 0 0 3px rgba(131,179,61,.45); }
+body.pf-cam-open { overflow: hidden; }
+.pf-cam { position: fixed; inset: 0; z-index: 1000; background: #06180d; display: grid; place-items: center; padding: 16px; }
+.pf .pf-cam[hidden] { display: none !important; }
+.pf-cam-box { width: min(760px, 100%); max-height: 100%; overflow: auto; display: grid; gap: 12px; color: var(--white); }
+.pf-cam-title { margin: 0; font: 700 1.2rem var(--display); }
+.pf-cam-view { position: relative; background: #000; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; max-height: 62vh; }
+.pf-cam-view video, .pf-cam-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pf-cam-frame { position: absolute; left: 10%; right: 10%; top: 50%; aspect-ratio: 1.586; transform: translateY(-50%); border: 3px solid rgba(255,255,255,.9); border-radius: 14px; box-shadow: 0 0 0 9999px rgba(0,0,0,.35); pointer-events: none; }
+.pf-cam-view img:not([hidden]) ~ .pf-cam-frame { display: none; }
+.pf-cam-tip { margin: 0; color: var(--on-dark); font-size: .95rem; }
+.pf-cam-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.pf-cam-btns .btn.ghost { color: var(--white); border-color: rgba(255,255,255,.6); }
+.pf-cam-btns #pf-cam-cancel { margin-right: auto; }
+@media (max-width: 640px) { .pf-cam { padding: 10px; } .pf-cam-view { aspect-ratio: auto; height: 56vh; max-height: none; width: 100%; } .pf-cam-frame { left: 6%; right: 6%; } .pf-cam-btns .btn { flex: 1 1 40%; padding: 12px; } }

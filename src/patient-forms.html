@@ -53,15 +53,43 @@ robots: noindex
 
       <fieldset class="pf-step" hidden>
         <legend>Driver's license</legend>
-        <p>Take or upload a clear photo of the front and back of your driver's license or state ID. Make sure all four corners show and the text is readable.</p>
+        <p>Take a photo of the front and back of your driver's license or state ID with your phone or computer camera, or upload one you already have. Make sure all four corners show and the text is readable.</p>
         <div class="pf-ids">
           <div class="pf-id">
             <span class="pf-q">Front</span>
-            <label class="pf-drop"><input type="file" accept="image/*" data-id-side="front"><img alt="" hidden><span>Add photo of the front</span></label>
+            <div class="pf-shot" data-shot="front"><img alt="Front of license" hidden><span>No photo yet</span></div>
+            <div class="pf-id-btns">
+              <button type="button" class="btn dk" data-cam="front">Take a photo</button>
+              <label class="btn ghost pf-upload">Upload a photo<input type="file" accept="image/*" data-id-side="front"></label>
+              <input type="file" accept="image/*" capture="environment" data-id-side="front" data-capture hidden>
+            </div>
           </div>
           <div class="pf-id">
             <span class="pf-q">Back</span>
-            <label class="pf-drop"><input type="file" accept="image/*" data-id-side="back"><img alt="" hidden><span>Add photo of the back</span></label>
+            <div class="pf-shot" data-shot="back"><img alt="Back of license" hidden><span>No photo yet</span></div>
+            <div class="pf-id-btns">
+              <button type="button" class="btn dk" data-cam="back">Take a photo</button>
+              <label class="btn ghost pf-upload">Upload a photo<input type="file" accept="image/*" data-id-side="back"></label>
+              <input type="file" accept="image/*" capture="environment" data-id-side="back" data-capture hidden>
+            </div>
+          </div>
+        </div>
+        <div class="pf-cam" id="pf-cam" hidden role="dialog" aria-modal="true" aria-labelledby="pf-cam-title">
+          <div class="pf-cam-box">
+            <p class="pf-cam-title" id="pf-cam-title">Front of license</p>
+            <div class="pf-cam-view">
+              <video playsinline muted autoplay></video>
+              <img alt="" hidden>
+              <div class="pf-cam-frame" aria-hidden="true"></div>
+            </div>
+            <p class="pf-cam-tip" id="pf-cam-tip">Hold the card flat inside the frame, in good light, with no glare.</p>
+            <div class="pf-cam-btns">
+              <button type="button" class="btn ghost" id="pf-cam-cancel">Cancel</button>
+              <button type="button" class="btn ghost" id="pf-cam-flip" hidden>Switch camera</button>
+              <button type="button" class="btn ghost" id="pf-cam-retake" hidden>Retake</button>
+              <button type="button" class="btn" id="pf-cam-snap">Take photo</button>
+              <button type="button" class="btn" id="pf-cam-use" hidden>Use this photo</button>
+            </div>
           </div>
         </div>
       </fieldset>
