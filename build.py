@@ -17,7 +17,7 @@ SITE_URL = "https://www.empoweredhealthtn.com"
 # Online booking runs on Ledgerline's scheduling calendar, shown on our own /book/ page. VISIT_TOKEN is the public
 # page token from Ledgerline (Patients & intake > Scheduling > Settings); this site must be listed there under
 # "Show it on your website". Empty: Book buttons go to Setmore as before and /book/ is not built.
-VISIT_TOKEN = ""
+VISIT_TOKEN = "-wUtQDkTzZNWxeGXCDSbBALK"
 SETMORE_URL = "https://empoweredhealth.setmore.com"
 BOOKING_URL = SITE_URL + "/book/" if VISIT_TOKEN else SETMORE_URL
 # Course sign-ups go to Ledgerline (Heath's CRM). This form key is public by design: it can only add sign-ups.
