@@ -14,7 +14,12 @@ ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 OUT = ROOT / "docs"
 SITE_URL = "https://www.empoweredhealthtn.com"
-BOOKING_URL = "https://empoweredhealth.setmore.com"
+# Online booking runs on Ledgerline's scheduling calendar, shown on our own /book/ page. VISIT_TOKEN is the public
+# page token from Ledgerline (Patients & intake > Scheduling > Settings); this site must be listed there under
+# "Show it on your website". Empty: Book buttons go to Setmore as before and /book/ is not built.
+VISIT_TOKEN = "-wUtQDkTzZNWxeGXCDSbBALK"
+SETMORE_URL = "https://empoweredhealth.setmore.com"
+BOOKING_URL = SITE_URL + "/book/" if VISIT_TOKEN else SETMORE_URL
 # Course sign-ups go to Ledgerline (Heath's CRM). This form key is public by design: it can only add sign-ups.
 LEDGERLINE_FORM_KEY = "f_jnxnsCe7Qtzt8V_noksidw"
 # New patient forms (patient-forms/) send intake, consents and license photos to Ledgerline's private,
@@ -155,12 +160,14 @@ def build():
     pay_v = hashlib.sha1((OUT / "assets" / "pay.js").read_bytes()).hexdigest()[:8]
     fills = {"{pay_api}": PAY_API_URL, "{pay_v}": pay_v,
              "{intake_url}": PATIENT_INTAKE_URL, "{intake_key}": PATIENT_INTAKE_KEY,
-             "{turnstile_key}": TURNSTILE_SITE_KEY, "{forms_version}": FORMS_VERSION, "{js_v}": js_v}
+             "{turnstile_key}": TURNSTILE_SITE_KEY, "{visit_token}": VISIT_TOKEN, "{forms_version}": FORMS_VERSION, "{js_v}": js_v}
     for src in sorted(SRC.glob("*.html")):
         text = src.read_text()
         header, body = text.split("\n\n", 1)
         meta = dict(line.split(": ", 1) for line in header.splitlines())
         path = meta["path"]
+        if path == "book/index.html" and not VISIT_TOKEN:
+            continue
         if "redirect" in meta:
             out = OUT / path
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -180,6 +187,9 @@ def build():
         for k, v in fills.items():
             body = body.replace(k, v)
         html = HEAD.format(**ctx) + body.replace("{base}", base).replace("{booking}", BOOKING_URL).replace("{ledgerline_key}", LEDGERLINE_FORM_KEY) + FOOT.format(**ctx)
+        if VISIT_TOKEN:
+            # Booking is on our own site now: open it in the same tab.
+            html = html.replace(f'href="{BOOKING_URL}" target="_blank" rel="noopener"', f'href="{BOOKING_URL}"')
         out = OUT / path
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html)
