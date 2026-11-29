@@ -90,6 +90,9 @@ FOOT = """</main>
           <li><a href="{base}#about">About</a></li>
           <li><a href="{base}#services">Services</a></li>
           <li><a href="{base}hormone-replacement-therapy/">Hormone Replacement Therapy</a></li>
+          <li><a href="{base}functional-medicine/">Functional Medicine</a></li>
+          <li><a href="{base}wellness/">Wellness</a></li>
+          <li><a href="{base}holistic-health-plans/">Holistic Health Plans</a></li>
           <li><a href="{base}#team">Team</a></li>
           <li><a href="{base}#order">Supplements &amp; Labs</a></li>
         </ul>
