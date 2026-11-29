@@ -64,6 +64,7 @@ HEAD = """<!doctype html>
       <a href="{base}#about">About</a>
       <a href="{base}#team">Team</a>
       <a href="{base}#order">Shop</a>
+      <a href="{base}patient-forms/">Patient forms</a>
       <a class="btn" href="{booking}" target="_blank" rel="noopener">Book now</a>
     </nav>
   </div>
@@ -101,6 +102,7 @@ FOOT = """</main>
         <h4>Contact</h4>
         <ul>
           <li><a href="{booking}" target="_blank" rel="noopener">Book an appointment</a></li>
+          <li><a href="{base}patient-forms/">New patient forms</a></li>
           <li><a href="tel:+18657409361">(865) 740-9361</a></li>
           <li><a href="mailto:info@empoweredhealthtn.com">info@empoweredhealthtn.com</a></li>
           <li><a href="https://www.facebook.com/EmpoweredHealthTN/" target="_blank" rel="noopener">Facebook</a></li>
