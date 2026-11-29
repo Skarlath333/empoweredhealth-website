@@ -20,9 +20,9 @@ LEDGERLINE_FORM_KEY = "f_jnxnsCe7Qtzt8V_noksidw"
 # New patient forms (patient-forms/) send intake, consents and license photos to Ledgerline's private,
 # write-only intake endpoint. Leave PATIENT_INTAKE_URL empty until Ledgerline has a signed BAA and the endpoint
 # is live: the pages then let patients fill in and print the forms but send nothing.
-PATIENT_INTAKE_URL = ""
-PATIENT_INTAKE_KEY = ""
-TURNSTILE_SITE_KEY = ""
+PATIENT_INTAKE_URL = "https://app.tnledgerline.com/api/intake"
+PATIENT_INTAKE_KEY = "ik_J59P1iG_NNoJOEEcWx2pSkMK"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGX3CqMQEDN-msOl"
 # Bump when the wording of any consent form in src/consents/ changes.
 FORMS_VERSION = "2026-11-28"
 # Course pages under learn/ need a sign-up first, except these open pages.
