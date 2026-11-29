@@ -1,0 +1,49 @@
+title: Pay Online | Empowered Health
+description: Pay your Empowered Health visit, monthly membership or other fees online with card, Apple Pay or Google Pay.
+path: pay/index.html
+
+<section class="hero small">
+  <div class="wrap">
+    <div class="eyebrow">Patients</div>
+    <h1>Pay online</h1>
+    <p>Pay for your first visit, start your monthly membership, or pay a fee from your care team. Have a promo code? You can enter it on the next screen.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="pay" id="pay" data-api="{pay_api}">
+      <p class="pay-off" hidden>Online payment isn't available right now. Please call us at <a href="tel:+18657409361">(865) 740-9361</a> and we'll take your payment over the phone.</p>
+      <div class="pay-grid">
+        <article class="pay-card">
+          <h2>Initial consultation</h2>
+          <div class="price" data-price="consult">$300</div>
+          <p>Your first visit with our team. Labs are ordered separately.</p>
+          <button class="btn" type="button" data-item="consult">Pay for my visit</button>
+        </article>
+        <article class="pay-card feature">
+          <div class="pay-tag">Most patients</div>
+          <h2>Monthly membership</h2>
+          <div class="price"><span data-price="membership">$150</span><small>/mo</small></div>
+          <p>Ongoing care, billed automatically each month. Cancel any time.</p>
+          <button class="btn dk" type="button" data-item="membership">Start membership</button>
+        </article>
+        <article class="pay-card">
+          <h2>Other fees</h2>
+          <p>Paying a fee your care team gave you? Enter the amount.</p>
+          <label class="field pay-amount"><span>Amount</span>
+            <span class="pay-dollar"><span aria-hidden="true">$</span><input type="number" inputmode="decimal" min="1" step="0.01" id="pay-amount" placeholder="0.00" aria-label="Amount in dollars"></span>
+          </label>
+          <button class="btn ghost" type="button" data-item="fees">Pay this amount</button>
+        </article>
+      </div>
+      <p class="form-error pay-error" role="alert" hidden></p>
+      <div class="pay-foot">
+        <p><strong>Secure checkout by Stripe.</strong> Card, Apple Pay and Google Pay. We never see or store your card number. You'll get a receipt by email.</p>
+        <p class="pay-portal" hidden>Already a member? <a href="#" id="pay-portal" rel="noopener">Update your card, see receipts or cancel</a>.</p>
+        <p>Questions about a charge? Call <a href="tel:+18657409361">(865) 740-9361</a> or email <a href="mailto:info@empoweredhealthtn.com">info@empoweredhealthtn.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{base}assets/pay.js?v={pay_v}" defer></script>
