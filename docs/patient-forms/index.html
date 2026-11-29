@@ -131,6 +131,41 @@
         </div>
       </fieldset>
 
+      <fieldset class="pf-step" hidden data-insurance>
+        <legend>Insurance (optional)</legend>
+        <p>If you have health insurance, add a photo of the front and back of your card and the details below. You can skip this step if you are paying yourself or don't have your card with you.</p>
+        <div class="pf-ids">
+          <div class="pf-id">
+            <span class="pf-q">Front</span>
+            <div class="pf-shot" data-shot="ins_front"><img alt="Front of insurance card" hidden><span>No photo yet</span></div>
+            <div class="pf-id-btns">
+              <button type="button" class="btn dk" data-cam="ins_front">Take a photo</button>
+              <label class="btn ghost pf-upload">Upload a photo<input type="file" accept="image/*" data-id-side="ins_front"></label>
+              <input type="file" accept="image/*" capture="environment" data-id-side="ins_front" data-capture hidden>
+            </div>
+          </div>
+          <div class="pf-id">
+            <span class="pf-q">Back</span>
+            <div class="pf-shot" data-shot="ins_back"><img alt="Back of insurance card" hidden><span>No photo yet</span></div>
+            <div class="pf-id-btns">
+              <button type="button" class="btn dk" data-cam="ins_back">Take a photo</button>
+              <label class="btn ghost pf-upload">Upload a photo<input type="file" accept="image/*" data-id-side="ins_back"></label>
+              <input type="file" accept="image/*" capture="environment" data-id-side="ins_back" data-capture hidden>
+            </div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="ins-payer">Insurance company</label><input id="ins-payer" name="ins_payer" maxlength="120" autocomplete="off"></div>
+          <div class="field"><label for="ins-member">Member ID</label><input id="ins-member" name="ins_member" maxlength="60" autocomplete="off"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="ins-group">Group number (optional)</label><input id="ins-group" name="ins_group" maxlength="60" autocomplete="off"></div>
+          <div class="field"><label for="ins-holder">Policy holder's name (optional)</label><input id="ins-holder" name="ins_holder" maxlength="200" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="ins-rel">You are the policy holder's</label>
+          <select id="ins-rel" name="ins_rel"><option value="">Choose one (optional)</option><option value="self">I am the policy holder</option><option value="spouse">Spouse</option><option value="child">Child</option><option value="other">Other</option></select></div>
+      </fieldset>
+
       <fieldset class="pf-step" hidden>
         <legend>Your electronic signature</legend>
         <p>You'll sign each consent form online. First, set up your signature.</p>
@@ -357,7 +392,7 @@
 </section>
 
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
-<script src="../assets/patient-forms.js?v=ef9b32ed"></script>
+<script src="../assets/patient-forms.js?v=496457a1"></script>
 </main>
 <footer class="site-footer">
   <div class="wrap">
