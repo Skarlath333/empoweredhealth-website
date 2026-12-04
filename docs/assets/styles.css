@@ -72,6 +72,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   radial-gradient(500px 400px at 10% 100%, rgba(237,137,49,.14), transparent 70%), var(--deep); }
 .hero h1 { color: var(--white); max-width: 18ch; }
 .hero p { font-size: 1.2rem; max-width: 52ch; }
+.hero p a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .hero.small { padding: 72px 0 76px; }
 .hero.small h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 22ch; }
